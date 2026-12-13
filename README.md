@@ -12,6 +12,14 @@ vimXmac is a native Swift and AppKit menu bar app for macOS 13 or later. It’s 
 
 ## Install
 
+### Homebrew on Apple silicon
+
+```sh
+brew install --cask hanifbirgani/vimxmac/vimxmac
+```
+
+Open vimXmac from Applications and [enable Accessibility](#enable-accessibility). The cask installs the same ad hoc-signed release as the manual download. If Gatekeeper blocks launch, [build from source](#build-from-source).
+
 ### Download the app
 
 1. Open [GitHub Releases](https://github.com/hanifbirgani/vimXmac/releases) and download **vimXmac-macOS-arm64.zip** under **Assets**.
