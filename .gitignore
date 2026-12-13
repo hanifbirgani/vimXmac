@@ -1,0 +1,30 @@
+# Xcode build output and user settings
+# The build and check scripts use .build/xcode for Derived Data.
+/.build/
+/DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcresult/
+
+# Local builds and release artifacts
+/build/
+/dist/
+*.app/
+*.xcarchive/
+*.dSYM/
+*.dSYM.zip
+
+# Local environment and signing files
+/.env
+/.env.*
+!/.env.example
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile
+
+# macOS Finder metadata
+.DS_Store
+.AppleDouble
+._*
+.vscode

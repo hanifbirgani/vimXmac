@@ -1,0 +1,162 @@
+:root {
+  color-scheme: dark;
+  --background: #111720;
+  --surface: #192230;
+  --text: #f1f3f8;
+  --muted: #bac6d8;
+  --line: #39485e;
+  --accent: #ffd54a;
+  --accent-ink: #211b05;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+
+.wrap {
+  width: min(100% - 3rem, 72rem);
+  margin-inline: auto;
+}
+
+.skip {
+  position: absolute;
+  z-index: 1;
+  top: 1rem;
+  left: 1rem;
+  transform: translateY(-200%);
+  padding: .5rem .75rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.skip:focus { transform: none; }
+
+.site-header, .site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.35rem;
+}
+
+.site-header { border-bottom: 1px solid var(--line); }
+.site-header a { text-decoration: none; }
+.site-header nav { display: flex; gap: clamp(.85rem, 3vw, 2rem); color: var(--muted); }
+.site-header nav a:hover { color: var(--accent); }
+.brand { display: flex; align-items: center; gap: .6rem; font-size: 1.15rem; font-weight: 750; }
+
+.brand span {
+  display: grid;
+  place-items: center;
+  width: 1.95rem;
+  height: 1.95rem;
+  border-radius: .35rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: ui-monospace, monospace;
+}
+
+.hero, .grid-section, .install {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.hero {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  padding-block: clamp(3rem, 8vw, 7rem);
+}
+
+.platform {
+  margin: 0 0 .85rem;
+  color: var(--accent);
+  font-size: .9rem;
+  font-weight: 680;
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.1; }
+h1 { font-size: clamp(3rem, 6vw, 5.2rem); font-weight: 800; letter-spacing: -.065em; }
+h2 { font-size: clamp(2rem, 3.9vw, 3.2rem); letter-spacing: -.045em; }
+h3 { font-size: 1.25rem; }
+p { margin: .85rem 0 0; color: var(--muted); }
+.summary { max-width: 29rem; font-size: clamp(1.05rem, 2vw, 1.25rem); }
+
+.button {
+  display: inline-block;
+  margin-top: 1.7rem;
+  padding: .7rem 1rem;
+  border: 1px solid transparent;
+  border-radius: .48rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.button:hover { background: #ffe483; }
+
+figure { margin: 0; }
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  background: var(--surface);
+}
+figcaption { margin-top: .55rem; color: var(--muted); font-size: .875rem; }
+
+.shortcuts, .grid-section, .install {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  border-top: 1px solid var(--line);
+}
+
+dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin: 1.5rem 0 0; }
+dt { line-height: 2; }
+dd { margin: .5rem 0 0; color: var(--muted); }
+
+kbd {
+  display: inline-block;
+  padding: .03rem .4rem;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: .32rem;
+  background: var(--surface);
+  color: var(--text);
+  font: .9rem ui-monospace, monospace;
+  line-height: 1.5;
+}
+
+.grid-section { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+.install { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+
+pre {
+  overflow: auto;
+  max-width: 30rem;
+  margin: 1.1rem 0 0;
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .48rem;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+code { font-family: ui-monospace, monospace; }
+.detail { font-size: .925rem; }
+.site-footer { color: var(--muted); border-top: 1px solid var(--line); font-size: .9rem; }
+
+@media (max-width: 44rem) {
+  .wrap { width: calc(100% - 2rem); }
+  .hero, .grid-section, .install, dl { grid-template-columns: 1fr; }
+  .grid-section > div { grid-row: 1; }
+}

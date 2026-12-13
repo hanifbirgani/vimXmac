@@ -1,0 +1,15 @@
+# vimXmac configuration (flat TOML subset; reload from the menu bar).
+alphabet = "asdfghjklqwertyuiopzxcvbnm"
+hint_shortcut = "ctrl+space"
+command_shortcut = "ctrl+shift+space"
+font_size = 14
+background = "#FFD54A"
+foreground = "#161616"
+scroll_pixels = 85
+max_hints = 350
+scan_seconds = 1.2
+window_scope = "focused" # Use "systemwide" to scan visible windows across apps and displays.
+include_system = true
+prefer_ax_press = true
+excluded_apps = []
+# Example: excluded_apps = ["com.apple.Terminal", "com.apple.iTerm2"]
